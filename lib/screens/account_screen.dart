@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/utils/support_helper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'account/appearance_screen.dart';
 import '../../core/theme/app_theme.dart';
 import 'account/edit_profile_screen.dart';
 import '../widgets/admob_banner.dart';
+import 'package:share_plus/share_plus.dart';
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
@@ -207,8 +209,17 @@ class AccountScreen extends StatelessWidget {
               ),
               _AccountTile(
                 icon: Icons.security_rounded,
-                title: 'Security',
-                onTap: () {},
+                title: 'Privacy and Policy',
+                onTap: () async {
+                  final Uri url = Uri.parse('https://neelsavsani.github.io/samvibhag-privacy-policy/');
+
+                  if (await canLaunchUrl(url)) {
+                    await launchUrl(
+                      url,
+                      mode: LaunchMode.externalApplication,
+                    );
+                  }
+                },
               ),
               _AccountTile(
                 icon: Icons.contact_support_outlined,
@@ -218,7 +229,31 @@ class AccountScreen extends StatelessWidget {
               _AccountTile(
                 icon: Icons.star_outline_rounded,
                 title: 'Rate SamVibhag',
-                onTap: () {},
+                onTap: () async {
+                  final Uri url = Uri.parse(
+                    'https://play.google.com/store/apps/details?id=com.neelsavsani.samvibhag&hl=en_IN',
+                  );
+
+                  if (await canLaunchUrl(url)) {
+                    await launchUrl(
+                      url,
+                      mode: LaunchMode.externalApplication,
+                    );
+                  }
+                },
+              ),
+              _AccountTile(
+                icon: Icons.share,
+                title: 'Share SamVibhag',
+                onTap: () async {
+                  await SharePlus.instance.share(
+                    ShareParams(
+                      text: 'Check out SamVibhag – Smart Expense Splitter!\n\n'
+                          'Download it from Google Play Store:\n'
+                          'https://play.google.com/store/apps/details?id=com.neelsavsani.samvibhag&hl=en_IN',
+                    ),
+                  );
+                },
               ),
 
               const SizedBox(height: 12),

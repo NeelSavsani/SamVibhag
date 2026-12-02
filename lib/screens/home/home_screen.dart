@@ -26,6 +26,13 @@ class _HomeScreenState extends State<HomeScreen> {
   
   bool _isSearchExpanded = false;
   final _searchController = TextEditingController();
+  late final Stream<List<GroupModel>> _groupsStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _groupsStream = _getGroupsStream();
+  }
 
   @override
   void dispose() {
@@ -297,7 +304,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: SafeArea(
         child: StreamBuilder<List<GroupModel>>(
-          stream: _getGroupsStream(),
+          stream: _groupsStream,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator(color: AppTheme.primary));
